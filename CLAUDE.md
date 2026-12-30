@@ -1,6 +1,6 @@
 # Senior Java Interview Prep
 
-A public MkDocs Material site with senior Java interview notes. Topics are learned in chat first, then exported here as short, structured notes. Pushing to `main` publishes the site.
+A public MkDocs Material site with senior Java interview notes. Topics are learned in chat first, then exported here as structured notes that can teach the topic again. Pushing to `main` publishes the site.
 
 ## Learn first, export later
 
@@ -22,6 +22,7 @@ When the chat to export is the current conversation, use it directly as the sour
 These rules always apply:
 
 - **Check facts.** Verify claims against primary sources (JLS, JVM specification, JEPs, official Oracle and Spring docs). Tag version-specific facts, for example "Java 21+". Leave out what you cannot confirm and report it.
+- **Write to relearn, not to summarize.** For each concept: the problem it solves, how it works, a real example, the interview answer, and questions with hidden answers. The style rule has the details, and `docs/java-core/jvm-memory-gc.md` is the model.
 - **Merge into the matching page.** Read the page first, extend its sections, keep what is still correct, and do not duplicate. Never commit raw chat text.
 - **New page only when nothing fits.** Add it to `nav` in `mkdocs.yml` with the same title as the page, and to `docs/roadmap.md` if it is a study topic.
 - **Feed the question bank.** Add each practice question to the matching table in `docs/question-bank.md` with a one-line answer and a level: `strong`, `medium` or `weak`. Use `weak` until the user has practised it.
