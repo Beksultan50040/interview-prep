@@ -17,7 +17,15 @@ Legend: strong, medium, weak.
 | Why can a Java application have a memory leak? | Objects stay reachable (static cache, listeners, long-lived holders) but are no longer needed, so GC cannot reclaim them | weak |
 | Young GC vs old-generation collection? | Young: frequent, cheap when most objects die young; old: holds survivors, costs more as live data grows | weak |
 | Why can a container run out of memory below `-Xmx`? | `-Xmx` limits only the heap; Metaspace, thread stacks, code cache and direct buffers add native memory | weak |
-| How do you investigate continuously growing memory? | Identify the failing resource, check the trend, capture GC logs/heap dump/NMT, find the cause, fix and verify under load | weak |
+| How do you investigate continuously growing memory? | Memory after GC keeps rising: take a heap dump, find what holds the objects (MAT, path to GC roots), fix and verify under load | weak |
+| Is Java pass-by-value or pass-by-reference? | Always by value; for objects the reference is copied, so a method can change the object but not the caller's variable | weak |
+| Can the GC collect two objects that only point to each other? | Yes, no GC root can reach them | medium |
+| What happens in the heap when requests suddenly take 30 seconds? | Short-lived objects get promoted, old fills up, old collections run more often; add a timeout and limit waiting requests | medium |
+| How does G1 try to meet its pause goal? | Splits the heap into regions and sizes the work per pause from the cost of earlier collections; a goal, not a guarantee | weak |
+| Which collector for a low-latency API and for a batch job? | API: G1 with a goal well below the latency budget, then ZGC. Batch: Parallel for throughput | medium |
+| How do you set up GC for a Spring Boot service in a container? | Set `MaxRAMPercentage`, watch `jvm.gc.pause` and memory after GC, fix allocation first, change one setting at a time | weak |
+| How do you find out if the GC causes slow requests? | Compare pauses with slow requests over time, before and after the release; then check fill rate and memory after GC | medium |
+| JFR or heap dump? | JFR shows who creates objects; a heap dump shows who holds them | weak |
 
 ## Spring and data
 

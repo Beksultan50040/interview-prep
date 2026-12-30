@@ -4,10 +4,18 @@ globs: docs/**/*.md
 alwaysApply: false
 ---
 
-- Topic pages use: `## Key concepts`, a table or code block, `## Common questions`, then a `!!! warning "Gotchas"` admonition.
-- Short English bullets, one idea each; bold the term being defined.
+- Write topic pages so that someone who has forgotten the topic can relearn it from the page alone. Do not make them as short as possible. `docs/java-core/jvm-memory-gc.md` is the model.
+- One numbered `##` section per concept, ordered so that each builds on the one before. Each section has:
+  1. The problem it solves, in plain words, before how it works.
+  2. How it works, step by step, with a diagram (`text` block or `mermaid`) where it helps.
+  3. A small, real example: Java code, a log or a command. Run it when possible and do not invent output.
+  4. `!!! quote "Say it in an interview"` with the answer to say out loud.
+  5. `??? question "..."` blocks with hidden answers. Include questions that were answered wrong while learning.
+- End with `## Review before the interview`: tables, flags and a list of common traps.
+- Simple English, full sentences, no unexplained terms; bold the term being defined.
+- Pages in the older short format (`## Key concepts`, `## Common questions`, gotchas) move to this format when their topic is learned again.
 - Tag version-specific facts (for example "Java 21+").
-- Never paste raw chat transcripts; keep compact notes only.
+- Never paste raw chat transcripts; write structured notes.
 - Page title must match its `nav` entry in `mkdocs.yml`.
 - Do not commit private data such as salary or offer details.
 - Questions go to `docs/question-bank.md` with a short answer and a level: strong, medium or weak.

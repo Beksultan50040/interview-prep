@@ -1,11 +1,11 @@
 ---
 name: ingest-chat
-description: Turn a chat (ChatGPT share link, pasted text or file) about an interview topic into compact notes merged into the docs/ site. Use when the user shares a conversation and asks to analyse it, extract the important parts, or add it to the interview prep material.
+description: Turn a chat (ChatGPT share link, pasted text or file) about an interview topic into structured notes merged into the docs/ site. Use when the user shares a conversation and asks to analyse it, extract the important parts, or add it to the interview prep material.
 ---
 
 # Ingest a chat into the interview site
 
-The site is a MkDocs Material knowledge base in `docs/`. The goal is a short, readable, structured page per topic, never a transcript.
+The site is a MkDocs Material knowledge base in `docs/`. The goal is one readable, structured page per topic that teaches it again to someone who has forgotten it, never a transcript.
 
 ## 1. Get the text
 
@@ -19,7 +19,9 @@ The site is a MkDocs Material knowledge base in `docs/`. The goal is a short, re
 
 Keep what matters for a senior interview: concepts, trade-offs, failure modes, concrete flags and numbers, diagnosis procedures, common traps, practice questions.
 
-Drop: filler and pleasantries, analogies that do not teach, "interview answer" paraphrases that repeat the content, favicon/image/source artefacts (`[image](...)`, `docs.oracle.com+1`, `&#x20;`, `utm_source`), and meta lines such as "let's make this interactive".
+Also keep explanations of *why* something exists, worked examples, interview answers, and questions the user got wrong.
+
+Drop: filler and pleasantries, analogies that do not teach, repeated explanations of the same point, favicon/image/source artefacts (`[image](...)`, `docs.oracle.com+1`, `&#x20;`, `utm_source`), and meta lines such as "let's make this interactive".
 
 ## 3. Check facts
 
@@ -31,14 +33,9 @@ Match each topic to an existing page listed in `mkdocs.yml` (`java-core/`, `spri
 
 ## 5. Merge, do not duplicate
 
-Read the target page first. Extend its sections in the house style:
+Read the target page first. Follow the page format in `.cursor/rules/interview-notes-style.mdc`. If the page still has the older short format, move it to the new one when the chat covers most of its topic. Otherwise extend its sections as they are.
 
-- `## Key concepts` with short bold-term bullets
-- tables for comparisons, fenced code only when it teaches something
-- `## Common questions` as short question bullets
-- `!!! warning "Gotchas"` admonition for traps
-
-Reorganise existing content only where it overlaps. Preserve everything that is still correct. Write short English bullets, one idea each.
+Preserve everything that is still correct.
 
 ## 6. Feed the question bank
 
